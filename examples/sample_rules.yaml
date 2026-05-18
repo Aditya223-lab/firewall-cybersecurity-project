@@ -1,0 +1,67 @@
+name: production-edge
+platform: iptables
+description: Sample edge firewall policy used for demos and tests.
+version: 1.0.0
+metadata:
+  owner: secops@example.com
+  ticket: CHG-2026-019
+rules:
+  - name: allow-https-in
+    action: allow
+    direction: inbound
+    protocol: tcp
+    src: ["0.0.0.0/0"]
+    dst: ["10.10.0.0/24"]
+    dst_ports: ["443"]
+    logging: true
+    description: Public web tier ingress
+
+  - name: allow-ssh-from-bastion
+    action: allow
+    direction: inbound
+    protocol: tcp
+    src: ["10.0.99.10/32"]
+    dst: ["10.10.0.0/24"]
+    dst_ports: ["22"]
+    logging: true
+    description: SSH from bastion host only
+
+  # Intentionally risky - should be flagged HIGH by the risk engine
+  - name: allow-rdp-from-any
+    action: allow
+    direction: inbound
+    protocol: tcp
+    src: ["any"]
+    dst: ["10.10.5.5/32"]
+    dst_ports: ["3389"]
+    logging: false
+    description: TEMP - testing RDP access (DELETE ME)
+
+  # Intentionally a contradiction with the above rule, for the conflict engine
+  - name: deny-rdp-explicit
+    action: deny
+    direction: inbound
+    protocol: tcp
+    src: ["any"]
+    dst: ["10.10.5.5/32"]
+    dst_ports: ["3389"]
+    logging: true
+
+  - name: allow-internal-dns
+    action: allow
+    direction: outbound
+    protocol: udp
+    src: ["10.10.0.0/16"]
+    dst: ["10.0.1.53/32"]
+    dst_ports: ["53"]
+    logging: false
+
+  - name: default-deny
+    action: deny
+    direction: inbound
+    protocol: any
+    src: ["any"]
+    dst: ["any"]
+    dst_ports: ["any"]
+    logging: true
+    description: Implicit deny at end of chain

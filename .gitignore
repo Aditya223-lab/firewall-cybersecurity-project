@@ -1,0 +1,43 @@
+# Byte-compiled / cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Distribution / packaging
+.Python
+build/
+dist/
+*.egg-info/
+*.egg
+pip-wheel-metadata/
+
+# Virtual environments
+.env
+.venv/
+env/
+venv/
+ENV/
+
+# Editors
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Test / coverage
+.coverage
+htmlcov/
+.tox/
+.pytest_cache/
+.mypy_cache/
+coverage.xml
+
+# OS noise
+.DS_Store
+Thumbs.db
+
+# Generated reports
+reports/
+*.audit.html
+*.audit.json

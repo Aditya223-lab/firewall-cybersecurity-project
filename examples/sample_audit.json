@@ -1,0 +1,608 @@
+{
+  "compliance": [
+    {
+      "affected_rule_ids": [
+        "4ebc7dc22647",
+        "d01ec31319e2",
+        "c9254e994666",
+        "4e2d1c362431",
+        "6a5eb2ae9b3f",
+        "f5d545fcd151",
+        "8be7abecc3f0",
+        "7e2c513ce825"
+      ],
+      "control": "CIS-FW-1.2",
+      "detail": "8 permit rules have logging disabled.",
+      "severity": "medium",
+      "title": "Permit rules without logging"
+    },
+    {
+      "affected_rule_ids": [
+        "4ebc7dc22647",
+        "d01ec31319e2"
+      ],
+      "control": "PCI-DSS-1.2.1",
+      "detail": "PCI-DSS requires inbound and outbound traffic to be restricted to that which is necessary for the cardholder data environment.",
+      "severity": "critical",
+      "title": "any/any permit rules present"
+    }
+  ],
+  "conflicts": [
+    {
+      "remediation": "Delete one of the duplicate rules (keep 'iptables-input-1').",
+      "rule_a": "4ebc7dc22647",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "d01ec31319e2",
+      "rule_b_name": "iptables-input-1",
+      "severity": "low",
+      "summary": "Rules match identical traffic with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'bastion-ssh' - it is redundant.",
+      "rule_a": "4ebc7dc22647",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "c9254e994666",
+      "rule_b_name": "bastion-ssh",
+      "severity": "low",
+      "summary": "Rule 'bastion-ssh' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'web-http' - it is redundant.",
+      "rule_a": "4ebc7dc22647",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "4e2d1c362431",
+      "rule_b_name": "web-http",
+      "severity": "low",
+      "summary": "Rule 'web-http' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'web-https' - it is redundant.",
+      "rule_a": "4ebc7dc22647",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "6a5eb2ae9b3f",
+      "rule_b_name": "web-https",
+      "severity": "low",
+      "summary": "Rule 'web-https' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'TEMP-rdp' - it is redundant.",
+      "rule_a": "4ebc7dc22647",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "f5d545fcd151",
+      "rule_b_name": "TEMP-rdp",
+      "severity": "low",
+      "summary": "Rule 'TEMP-rdp' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'legacy-telnet' - it is redundant.",
+      "rule_a": "4ebc7dc22647",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "8be7abecc3f0",
+      "rule_b_name": "legacy-telnet",
+      "severity": "low",
+      "summary": "Rule 'legacy-telnet' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'iptables-input-1' - it is redundant.",
+      "rule_a": "4ebc7dc22647",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "7e2c513ce825",
+      "rule_b_name": "iptables-input-1",
+      "severity": "low",
+      "summary": "Rule 'iptables-input-1' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Resolve which action should apply and remove the other rule.",
+      "rule_a": "4ebc7dc22647",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "799ab108f403",
+      "rule_b_name": "iptables-input-1",
+      "severity": "high",
+      "summary": "Rules match identical traffic with opposite actions.",
+      "type": "contradiction"
+    },
+    {
+      "remediation": "Remove 'bastion-ssh' - it is redundant.",
+      "rule_a": "d01ec31319e2",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "c9254e994666",
+      "rule_b_name": "bastion-ssh",
+      "severity": "low",
+      "summary": "Rule 'bastion-ssh' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'web-http' - it is redundant.",
+      "rule_a": "d01ec31319e2",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "4e2d1c362431",
+      "rule_b_name": "web-http",
+      "severity": "low",
+      "summary": "Rule 'web-http' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'web-https' - it is redundant.",
+      "rule_a": "d01ec31319e2",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "6a5eb2ae9b3f",
+      "rule_b_name": "web-https",
+      "severity": "low",
+      "summary": "Rule 'web-https' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'TEMP-rdp' - it is redundant.",
+      "rule_a": "d01ec31319e2",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "f5d545fcd151",
+      "rule_b_name": "TEMP-rdp",
+      "severity": "low",
+      "summary": "Rule 'TEMP-rdp' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'legacy-telnet' - it is redundant.",
+      "rule_a": "d01ec31319e2",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "8be7abecc3f0",
+      "rule_b_name": "legacy-telnet",
+      "severity": "low",
+      "summary": "Rule 'legacy-telnet' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Remove 'iptables-input-1' - it is redundant.",
+      "rule_a": "d01ec31319e2",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "7e2c513ce825",
+      "rule_b_name": "iptables-input-1",
+      "severity": "low",
+      "summary": "Rule 'iptables-input-1' is a subset of 'iptables-input-1' with the same action.",
+      "type": "redundancy"
+    },
+    {
+      "remediation": "Resolve which action should apply and remove the other rule.",
+      "rule_a": "d01ec31319e2",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "799ab108f403",
+      "rule_b_name": "iptables-input-1",
+      "severity": "high",
+      "summary": "Rules match identical traffic with opposite actions.",
+      "type": "contradiction"
+    },
+    {
+      "remediation": "Verify this exception was intentional; document if so.",
+      "rule_a": "c9254e994666",
+      "rule_a_name": "bastion-ssh",
+      "rule_b": "799ab108f403",
+      "rule_b_name": "iptables-input-1",
+      "severity": "medium",
+      "summary": "Rule 'iptables-input-1' generalizes earlier 'bastion-ssh' with opposite action.",
+      "type": "generalization"
+    },
+    {
+      "remediation": "Verify this exception was intentional; document if so.",
+      "rule_a": "4e2d1c362431",
+      "rule_a_name": "web-http",
+      "rule_b": "799ab108f403",
+      "rule_b_name": "iptables-input-1",
+      "severity": "medium",
+      "summary": "Rule 'iptables-input-1' generalizes earlier 'web-http' with opposite action.",
+      "type": "generalization"
+    },
+    {
+      "remediation": "Verify this exception was intentional; document if so.",
+      "rule_a": "6a5eb2ae9b3f",
+      "rule_a_name": "web-https",
+      "rule_b": "799ab108f403",
+      "rule_b_name": "iptables-input-1",
+      "severity": "medium",
+      "summary": "Rule 'iptables-input-1' generalizes earlier 'web-https' with opposite action.",
+      "type": "generalization"
+    },
+    {
+      "remediation": "Verify this exception was intentional; document if so.",
+      "rule_a": "f5d545fcd151",
+      "rule_a_name": "TEMP-rdp",
+      "rule_b": "799ab108f403",
+      "rule_b_name": "iptables-input-1",
+      "severity": "medium",
+      "summary": "Rule 'iptables-input-1' generalizes earlier 'TEMP-rdp' with opposite action.",
+      "type": "generalization"
+    },
+    {
+      "remediation": "Verify this exception was intentional; document if so.",
+      "rule_a": "8be7abecc3f0",
+      "rule_a_name": "legacy-telnet",
+      "rule_b": "799ab108f403",
+      "rule_b_name": "iptables-input-1",
+      "severity": "medium",
+      "summary": "Rule 'iptables-input-1' generalizes earlier 'legacy-telnet' with opposite action.",
+      "type": "generalization"
+    },
+    {
+      "remediation": "Verify this exception was intentional; document if so.",
+      "rule_a": "7e2c513ce825",
+      "rule_a_name": "iptables-input-1",
+      "rule_b": "799ab108f403",
+      "rule_b_name": "iptables-input-1",
+      "severity": "medium",
+      "summary": "Rule 'iptables-input-1' generalizes earlier 'iptables-input-1' with opposite action.",
+      "type": "generalization"
+    }
+  ],
+  "enabled_count": 9,
+  "framework_version": "1.0.0",
+  "generated_at": "2026-05-18T20:56:10.001699+00:00",
+  "metadata": {},
+  "overall_score": 8.9,
+  "overall_severity": "high",
+  "platform": "iptables",
+  "rule_count": 9,
+  "rule_scores": [
+    {
+      "findings": [
+        {
+          "category": "exposure",
+          "detail": "Rule allows traffic from any source to any destination on any protocol. Equivalent to disabling the firewall for the affected interface.",
+          "recommendation": "Restrict to specific source / destination networks and ports. Remove if added during troubleshooting.",
+          "rule_id": "4ebc7dc22647",
+          "rule_name": "iptables-input-1",
+          "severity": "critical",
+          "title": "permit any/any/any rule"
+        },
+        {
+          "category": "exposure",
+          "detail": "Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.",
+          "recommendation": "Limit source to known partner ranges, VPN pools, or an upstream WAF egress list.",
+          "rule_id": "4ebc7dc22647",
+          "rule_name": "iptables-input-1",
+          "severity": "high",
+          "title": "inbound permit from any source"
+        },
+        {
+          "category": "segmentation",
+          "detail": "Destination and port are both unrestricted.",
+          "recommendation": "Pin destination to specific services or zones.",
+          "rule_id": "4ebc7dc22647",
+          "rule_name": "iptables-input-1",
+          "severity": "high",
+          "title": "permit to any destination on any port"
+        },
+        {
+          "category": "observability",
+          "detail": "Connections through this rule will not be visible to the SIEM.",
+          "recommendation": "Enable logging for forensic & detection coverage.",
+          "rule_id": "4ebc7dc22647",
+          "rule_name": "iptables-input-1",
+          "severity": "low",
+          "title": "permit rule has no logging"
+        }
+      ],
+      "rule_id": "4ebc7dc22647",
+      "rule_name": "iptables-input-1",
+      "score": 10.0,
+      "severity": "critical"
+    },
+    {
+      "findings": [
+        {
+          "category": "exposure",
+          "detail": "Rule allows traffic from any source to any destination on any protocol. Equivalent to disabling the firewall for the affected interface.",
+          "recommendation": "Restrict to specific source / destination networks and ports. Remove if added during troubleshooting.",
+          "rule_id": "d01ec31319e2",
+          "rule_name": "iptables-input-1",
+          "severity": "critical",
+          "title": "permit any/any/any rule"
+        },
+        {
+          "category": "exposure",
+          "detail": "Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.",
+          "recommendation": "Limit source to known partner ranges, VPN pools, or an upstream WAF egress list.",
+          "rule_id": "d01ec31319e2",
+          "rule_name": "iptables-input-1",
+          "severity": "high",
+          "title": "inbound permit from any source"
+        },
+        {
+          "category": "segmentation",
+          "detail": "Destination and port are both unrestricted.",
+          "recommendation": "Pin destination to specific services or zones.",
+          "rule_id": "d01ec31319e2",
+          "rule_name": "iptables-input-1",
+          "severity": "high",
+          "title": "permit to any destination on any port"
+        },
+        {
+          "category": "observability",
+          "detail": "Connections through this rule will not be visible to the SIEM.",
+          "recommendation": "Enable logging for forensic & detection coverage.",
+          "rule_id": "d01ec31319e2",
+          "rule_name": "iptables-input-1",
+          "severity": "low",
+          "title": "permit rule has no logging"
+        }
+      ],
+      "rule_id": "d01ec31319e2",
+      "rule_name": "iptables-input-1",
+      "score": 10.0,
+      "severity": "critical"
+    },
+    {
+      "findings": [
+        {
+          "category": "observability",
+          "detail": "Connections through this rule will not be visible to the SIEM.",
+          "recommendation": "Enable logging for forensic & detection coverage.",
+          "rule_id": "c9254e994666",
+          "rule_name": "bastion-ssh",
+          "severity": "low",
+          "title": "permit rule has no logging"
+        }
+      ],
+      "rule_id": "c9254e994666",
+      "rule_name": "bastion-ssh",
+      "score": 2.0,
+      "severity": "low"
+    },
+    {
+      "findings": [
+        {
+          "category": "exposure",
+          "detail": "Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.",
+          "recommendation": "Limit source to known partner ranges, VPN pools, or an upstream WAF egress list.",
+          "rule_id": "4e2d1c362431",
+          "rule_name": "web-http",
+          "severity": "high",
+          "title": "inbound permit from any source"
+        },
+        {
+          "category": "crypto",
+          "detail": "Plain-text protocol detected. Traffic is vulnerable to passive interception.",
+          "recommendation": "Migrate to the encrypted equivalent (HTTPS / SFTP / SSH / LDAPS / TLS) and block the old port.",
+          "rule_id": "4e2d1c362431",
+          "rule_name": "web-http",
+          "severity": "medium",
+          "title": "plain-text protocol on port 80"
+        },
+        {
+          "category": "observability",
+          "detail": "Connections through this rule will not be visible to the SIEM.",
+          "recommendation": "Enable logging for forensic & detection coverage.",
+          "rule_id": "4e2d1c362431",
+          "rule_name": "web-http",
+          "severity": "low",
+          "title": "permit rule has no logging"
+        }
+      ],
+      "rule_id": "4e2d1c362431",
+      "rule_name": "web-http",
+      "score": 8.8,
+      "severity": "high"
+    },
+    {
+      "findings": [
+        {
+          "category": "exposure",
+          "detail": "Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.",
+          "recommendation": "Limit source to known partner ranges, VPN pools, or an upstream WAF egress list.",
+          "rule_id": "6a5eb2ae9b3f",
+          "rule_name": "web-https",
+          "severity": "high",
+          "title": "inbound permit from any source"
+        },
+        {
+          "category": "observability",
+          "detail": "Connections through this rule will not be visible to the SIEM.",
+          "recommendation": "Enable logging for forensic & detection coverage.",
+          "rule_id": "6a5eb2ae9b3f",
+          "rule_name": "web-https",
+          "severity": "low",
+          "title": "permit rule has no logging"
+        }
+      ],
+      "rule_id": "6a5eb2ae9b3f",
+      "rule_name": "web-https",
+      "score": 8.4,
+      "severity": "high"
+    },
+    {
+      "findings": [
+        {
+          "category": "exposure",
+          "detail": "Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.",
+          "recommendation": "Limit source to known partner ranges, VPN pools, or an upstream WAF egress list.",
+          "rule_id": "f5d545fcd151",
+          "rule_name": "TEMP-rdp",
+          "severity": "high",
+          "title": "inbound permit from any source"
+        },
+        {
+          "category": "exposure",
+          "detail": "TCP/UDP port 3389 (rdp) is reachable from 0.0.0.0/0. Common ransomware initial-access vector.",
+          "recommendation": "Tunnel rdp through a VPN, restrict to a bastion host, or enforce MFA at an upstream proxy.",
+          "rule_id": "f5d545fcd151",
+          "rule_name": "TEMP-rdp",
+          "severity": "high",
+          "title": "rdp exposed to the Internet"
+        },
+        {
+          "category": "observability",
+          "detail": "Connections through this rule will not be visible to the SIEM.",
+          "recommendation": "Enable logging for forensic & detection coverage.",
+          "rule_id": "f5d545fcd151",
+          "rule_name": "TEMP-rdp",
+          "severity": "low",
+          "title": "permit rule has no logging"
+        }
+      ],
+      "rule_id": "f5d545fcd151",
+      "rule_name": "TEMP-rdp",
+      "score": 8.4,
+      "severity": "high"
+    },
+    {
+      "findings": [
+        {
+          "category": "exposure",
+          "detail": "Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.",
+          "recommendation": "Limit source to known partner ranges, VPN pools, or an upstream WAF egress list.",
+          "rule_id": "8be7abecc3f0",
+          "rule_name": "legacy-telnet",
+          "severity": "high",
+          "title": "inbound permit from any source"
+        },
+        {
+          "category": "crypto",
+          "detail": "TCP/UDP port 23 (telnet) is reachable from 0.0.0.0/0. Common ransomware initial-access vector.",
+          "recommendation": "Tunnel telnet through a VPN, restrict to a bastion host, or enforce MFA at an upstream proxy.",
+          "rule_id": "8be7abecc3f0",
+          "rule_name": "legacy-telnet",
+          "severity": "high",
+          "title": "telnet exposed to the Internet"
+        },
+        {
+          "category": "crypto",
+          "detail": "Plain-text protocol detected. Traffic is vulnerable to passive interception.",
+          "recommendation": "Migrate to the encrypted equivalent (HTTPS / SFTP / SSH / LDAPS / TLS) and block the old port.",
+          "rule_id": "8be7abecc3f0",
+          "rule_name": "legacy-telnet",
+          "severity": "medium",
+          "title": "plain-text protocol on port 23"
+        },
+        {
+          "category": "observability",
+          "detail": "Connections through this rule will not be visible to the SIEM.",
+          "recommendation": "Enable logging for forensic & detection coverage.",
+          "rule_id": "8be7abecc3f0",
+          "rule_name": "legacy-telnet",
+          "severity": "low",
+          "title": "permit rule has no logging"
+        }
+      ],
+      "rule_id": "8be7abecc3f0",
+      "rule_name": "legacy-telnet",
+      "score": 8.8,
+      "severity": "high"
+    },
+    {
+      "findings": [
+        {
+          "category": "exposure",
+          "detail": "Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.",
+          "recommendation": "Limit source to known partner ranges, VPN pools, or an upstream WAF egress list.",
+          "rule_id": "7e2c513ce825",
+          "rule_name": "iptables-input-1",
+          "severity": "high",
+          "title": "inbound permit from any source"
+        },
+        {
+          "category": "segmentation",
+          "detail": "Destination and port are both unrestricted.",
+          "recommendation": "Pin destination to specific services or zones.",
+          "rule_id": "7e2c513ce825",
+          "rule_name": "iptables-input-1",
+          "severity": "high",
+          "title": "permit to any destination on any port"
+        },
+        {
+          "category": "observability",
+          "detail": "Connections through this rule will not be visible to the SIEM.",
+          "recommendation": "Enable logging for forensic & detection coverage.",
+          "rule_id": "7e2c513ce825",
+          "rule_name": "iptables-input-1",
+          "severity": "low",
+          "title": "permit rule has no logging"
+        }
+      ],
+      "rule_id": "7e2c513ce825",
+      "rule_name": "iptables-input-1",
+      "score": 8.8,
+      "severity": "high"
+    },
+    {
+      "findings": [],
+      "rule_id": "799ab108f403",
+      "rule_name": "iptables-input-1",
+      "score": 0.0,
+      "severity": "info"
+    }
+  ],
+  "ruleset_name": "iptables-import",
+  "summary": {
+    "by_conflict_type": {
+      "by_severity": {
+        "critical": 0,
+        "high": 2,
+        "info": 0,
+        "low": 13,
+        "medium": 6
+      },
+      "by_type": {
+        "contradiction": 2,
+        "correlation": 0,
+        "generalization": 6,
+        "redundancy": 13,
+        "shadowing": 0
+      }
+    },
+    "compliance_failure_count": 2,
+    "conflict_count": 21,
+    "high_risk_rule_count": 7,
+    "top_findings": [
+      {
+        "rule_name": "iptables-input-1",
+        "score": 10.0,
+        "severity": "critical"
+      },
+      {
+        "rule_name": "iptables-input-1",
+        "score": 10.0,
+        "severity": "critical"
+      },
+      {
+        "rule_name": "web-http",
+        "score": 8.8,
+        "severity": "high"
+      },
+      {
+        "rule_name": "legacy-telnet",
+        "score": 8.8,
+        "severity": "high"
+      },
+      {
+        "rule_name": "iptables-input-1",
+        "score": 8.8,
+        "severity": "high"
+      },
+      {
+        "rule_name": "web-https",
+        "score": 8.4,
+        "severity": "high"
+      },
+      {
+        "rule_name": "TEMP-rdp",
+        "score": 8.4,
+        "severity": "high"
+      },
+      {
+        "rule_name": "bastion-ssh",
+        "score": 2.0,
+        "severity": "low"
+      },
+      {
+        "rule_name": "iptables-input-1",
+        "score": 0.0,
+        "severity": "info"
+      }
+    ]
+  }
+}

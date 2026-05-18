@@ -1,0 +1,39 @@
+{
+  "ruleset": {
+    "name": "demo-policy",
+    "platform": "fortigate",
+    "description": "Tiny demo policy for the REST API",
+    "version": "1.0.0",
+    "rules": [
+      {
+        "name": "permit-web",
+        "action": "allow",
+        "direction": "inbound",
+        "protocol": "tcp",
+        "src": ["0.0.0.0/0"],
+        "dst": ["10.20.0.0/24"],
+        "dst_ports": ["443"],
+        "logging": true
+      },
+      {
+        "name": "permit-ssh-vpn",
+        "action": "allow",
+        "direction": "inbound",
+        "protocol": "tcp",
+        "src": ["10.99.0.0/16"],
+        "dst": ["10.20.0.0/24"],
+        "dst_ports": ["22"],
+        "logging": true
+      },
+      {
+        "name": "default-deny",
+        "action": "deny",
+        "protocol": "any",
+        "src": ["any"],
+        "dst": ["any"],
+        "dst_ports": ["any"],
+        "logging": true
+      }
+    ]
+  }
+}

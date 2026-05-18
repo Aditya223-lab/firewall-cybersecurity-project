@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>EFMF Audit - iptables-import</title>
+<style>
+  body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif; margin:0; background:#f5f6f8; color:#222; }
+  header { background: linear-gradient(120deg, #1e3a5f, #2c5282); color:#fff; padding:28px 36px; }
+  header h1 { margin:0; font-size:24px; }
+  header .sub { opacity:0.85; margin-top:6px; font-size:13px; }
+  .container { max-width: 1200px; margin: 0 auto; padding: 24px 36px; }
+  .cards { display:grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap:16px; margin-bottom:24px; }
+  .card { background:#fff; border-radius:8px; padding:18px 20px; box-shadow:0 1px 3px rgba(0,0,0,0.08); }
+  .card .label { font-size:11px; text-transform:uppercase; color:#888; letter-spacing:0.5px; }
+  .card .value { font-size:28px; font-weight:700; margin-top:4px; }
+  .pill { display:inline-block; padding:4px 10px; border-radius:14px; color:#fff; font-size:11px; font-weight:600; }
+  section { background:#fff; border-radius:8px; padding:20px 24px; margin-bottom:20px; box-shadow:0 1px 3px rgba(0,0,0,0.06); }
+  section h2 { margin:0 0 14px; font-size:18px; border-bottom:2px solid #f0f0f0; padding-bottom:8px; }
+  table { width:100%; border-collapse:collapse; font-size:13px; }
+  th, td { padding:10px 12px; text-align:left; border-bottom:1px solid #f0f0f0; vertical-align:top; }
+  th { background:#fafbfc; font-weight:600; text-transform:uppercase; font-size:11px; color:#666; }
+  tr:hover td { background:#fafbfc; }
+  code { background:#f1f3f5; padding:2px 5px; border-radius:3px; font-size:12px; }
+  footer { text-align:center; color:#888; font-size:12px; padding:24px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>EFMF Audit - iptables-import</h1>
+  <div class="sub">Platform: <strong>iptables</strong> &middot; Generated: 2026-05-18 20:56 UTC &middot; EFMF v1.0.0</div>
+</header>
+
+<div class="container">
+
+  <div class="cards">
+    <div class="card">
+      <div class="label">Overall Score</div>
+      <div class="value" style="color:#c0392b">8.9 / 10</div>
+      <span class="pill" style="background:#c0392b">high</span>
+    </div>
+    <div class="card">
+      <div class="label">Rules</div>
+      <div class="value">9</div>
+      <small>9 enabled</small>
+    </div>
+    <div class="card">
+      <div class="label">High-Risk Rules</div>
+      <div class="value">7</div>
+    </div>
+    <div class="card">
+      <div class="label">Conflicts</div>
+      <div class="value">21</div>
+    </div>
+    <div class="card">
+      <div class="label">Compliance Issues</div>
+      <div class="value">2</div>
+    </div>
+  </div>
+
+  <section>
+    <h2>Risk distribution</h2>
+    <div style='display:flex;align-items:center;margin:6px 0;'><div style='width:90px;font-weight:bold;color:#7d1313'>CRITICAL</div><div style='background:#eee;flex:1;height:18px;border-radius:3px;overflow:hidden;'><div style='background:#7d1313;width:22.2%;height:100%;'></div></div><div style='width:50px;text-align:right;margin-left:8px;'>2</div></div>
+<div style='display:flex;align-items:center;margin:6px 0;'><div style='width:90px;font-weight:bold;color:#c0392b'>HIGH</div><div style='background:#eee;flex:1;height:18px;border-radius:3px;overflow:hidden;'><div style='background:#c0392b;width:55.6%;height:100%;'></div></div><div style='width:50px;text-align:right;margin-left:8px;'>5</div></div>
+<div style='display:flex;align-items:center;margin:6px 0;'><div style='width:90px;font-weight:bold;color:#f1c40f'>LOW</div><div style='background:#eee;flex:1;height:18px;border-radius:3px;overflow:hidden;'><div style='background:#f1c40f;width:11.1%;height:100%;'></div></div><div style='width:50px;text-align:right;margin-left:8px;'>1</div></div>
+<div style='display:flex;align-items:center;margin:6px 0;'><div style='width:90px;font-weight:bold;color:#3498db'>INFO</div><div style='background:#eee;flex:1;height:18px;border-radius:3px;overflow:hidden;'><div style='background:#3498db;width:11.1%;height:100%;'></div></div><div style='width:50px;text-align:right;margin-left:8px;'>1</div></div>
+  </section>
+
+  <section>
+    <h2>Top findings</h2>
+    <ol><li><strong>iptables-input-1</strong> <span style='background:#7d1313;color:white;padding:2px 6px;border-radius:3px;font-size:11px'>10.0 &middot; CRITICAL</span></li>
+<li><strong>iptables-input-1</strong> <span style='background:#7d1313;color:white;padding:2px 6px;border-radius:3px;font-size:11px'>10.0 &middot; CRITICAL</span></li>
+<li><strong>web-http</strong> <span style='background:#c0392b;color:white;padding:2px 6px;border-radius:3px;font-size:11px'>8.8 &middot; HIGH</span></li>
+<li><strong>legacy-telnet</strong> <span style='background:#c0392b;color:white;padding:2px 6px;border-radius:3px;font-size:11px'>8.8 &middot; HIGH</span></li>
+<li><strong>iptables-input-1</strong> <span style='background:#c0392b;color:white;padding:2px 6px;border-radius:3px;font-size:11px'>8.8 &middot; HIGH</span></li>
+<li><strong>web-https</strong> <span style='background:#c0392b;color:white;padding:2px 6px;border-radius:3px;font-size:11px'>8.4 &middot; HIGH</span></li>
+<li><strong>TEMP-rdp</strong> <span style='background:#c0392b;color:white;padding:2px 6px;border-radius:3px;font-size:11px'>8.4 &middot; HIGH</span></li>
+<li><strong>bastion-ssh</strong> <span style='background:#f1c40f;color:white;padding:2px 6px;border-radius:3px;font-size:11px'>2.0 &middot; LOW</span></li>
+<li><strong>iptables-input-1</strong> <span style='background:#3498db;color:white;padding:2px 6px;border-radius:3px;font-size:11px'>0.0 &middot; INFO</span></li></ol>
+  </section>
+
+  <section>
+    <h2>Rule risk scores</h2>
+    <table>
+      <thead><tr><th>ID</th><th>Name</th><th>Score</th><th>Findings</th></tr></thead>
+      <tbody>
+        <tr><td><code>4ebc7dc22647</code></td><td>iptables-input-1</td><td style='text-align:center;background:#7d1313;color:white;font-weight:bold'>10.0</td><td><span style='color:#7d1313'>&bull;</span> <strong>permit any/any/any rule</strong> &mdash; Rule allows traffic from any source to any destination on any protocol. Equivalent to disabling the firewall for the affected interface.<br><span style='color:#c0392b'>&bull;</span> <strong>inbound permit from any source</strong> &mdash; Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.<br><span style='color:#c0392b'>&bull;</span> <strong>permit to any destination on any port</strong> &mdash; Destination and port are both unrestricted.<br><span style='color:#f1c40f'>&bull;</span> <strong>permit rule has no logging</strong> &mdash; Connections through this rule will not be visible to the SIEM.</td></tr>
+<tr><td><code>d01ec31319e2</code></td><td>iptables-input-1</td><td style='text-align:center;background:#7d1313;color:white;font-weight:bold'>10.0</td><td><span style='color:#7d1313'>&bull;</span> <strong>permit any/any/any rule</strong> &mdash; Rule allows traffic from any source to any destination on any protocol. Equivalent to disabling the firewall for the affected interface.<br><span style='color:#c0392b'>&bull;</span> <strong>inbound permit from any source</strong> &mdash; Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.<br><span style='color:#c0392b'>&bull;</span> <strong>permit to any destination on any port</strong> &mdash; Destination and port are both unrestricted.<br><span style='color:#f1c40f'>&bull;</span> <strong>permit rule has no logging</strong> &mdash; Connections through this rule will not be visible to the SIEM.</td></tr>
+<tr><td><code>c9254e994666</code></td><td>bastion-ssh</td><td style='text-align:center;background:#f1c40f;color:white;font-weight:bold'>2.0</td><td><span style='color:#f1c40f'>&bull;</span> <strong>permit rule has no logging</strong> &mdash; Connections through this rule will not be visible to the SIEM.</td></tr>
+<tr><td><code>4e2d1c362431</code></td><td>web-http</td><td style='text-align:center;background:#c0392b;color:white;font-weight:bold'>8.8</td><td><span style='color:#c0392b'>&bull;</span> <strong>inbound permit from any source</strong> &mdash; Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.<br><span style='color:#e67e22'>&bull;</span> <strong>plain-text protocol on port 80</strong> &mdash; Plain-text protocol detected. Traffic is vulnerable to passive interception.<br><span style='color:#f1c40f'>&bull;</span> <strong>permit rule has no logging</strong> &mdash; Connections through this rule will not be visible to the SIEM.</td></tr>
+<tr><td><code>6a5eb2ae9b3f</code></td><td>web-https</td><td style='text-align:center;background:#c0392b;color:white;font-weight:bold'>8.4</td><td><span style='color:#c0392b'>&bull;</span> <strong>inbound permit from any source</strong> &mdash; Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.<br><span style='color:#f1c40f'>&bull;</span> <strong>permit rule has no logging</strong> &mdash; Connections through this rule will not be visible to the SIEM.</td></tr>
+<tr><td><code>f5d545fcd151</code></td><td>TEMP-rdp</td><td style='text-align:center;background:#c0392b;color:white;font-weight:bold'>8.4</td><td><span style='color:#c0392b'>&bull;</span> <strong>inbound permit from any source</strong> &mdash; Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.<br><span style='color:#c0392b'>&bull;</span> <strong>rdp exposed to the Internet</strong> &mdash; TCP/UDP port 3389 (rdp) is reachable from 0.0.0.0/0. Common ransomware initial-access vector.<br><span style='color:#f1c40f'>&bull;</span> <strong>permit rule has no logging</strong> &mdash; Connections through this rule will not be visible to the SIEM.</td></tr>
+<tr><td><code>8be7abecc3f0</code></td><td>legacy-telnet</td><td style='text-align:center;background:#c0392b;color:white;font-weight:bold'>8.8</td><td><span style='color:#c0392b'>&bull;</span> <strong>inbound permit from any source</strong> &mdash; Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.<br><span style='color:#c0392b'>&bull;</span> <strong>telnet exposed to the Internet</strong> &mdash; TCP/UDP port 23 (telnet) is reachable from 0.0.0.0/0. Common ransomware initial-access vector.<br><span style='color:#e67e22'>&bull;</span> <strong>plain-text protocol on port 23</strong> &mdash; Plain-text protocol detected. Traffic is vulnerable to passive interception.<br><span style='color:#f1c40f'>&bull;</span> <strong>permit rule has no logging</strong> &mdash; Connections through this rule will not be visible to the SIEM.</td></tr>
+<tr><td><code>7e2c513ce825</code></td><td>iptables-input-1</td><td style='text-align:center;background:#c0392b;color:white;font-weight:bold'>8.8</td><td><span style='color:#c0392b'>&bull;</span> <strong>inbound permit from any source</strong> &mdash; Allows traffic from the Internet (0.0.0.0/0). Combine with sensitive services and this rule exposes the asset to the public.<br><span style='color:#c0392b'>&bull;</span> <strong>permit to any destination on any port</strong> &mdash; Destination and port are both unrestricted.<br><span style='color:#f1c40f'>&bull;</span> <strong>permit rule has no logging</strong> &mdash; Connections through this rule will not be visible to the SIEM.</td></tr>
+<tr><td><code>799ab108f403</code></td><td>iptables-input-1</td><td style='text-align:center;background:#3498db;color:white;font-weight:bold'>0.0</td><td><em>no findings</em></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Conflicts</h2>
+    <table>
+      <thead><tr><th>Severity</th><th>Type</th><th>Rules</th><th>Details &amp; remediation</th></tr></thead>
+      <tbody>
+        <tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>iptables-input-1</code></td><td>Rules match identical traffic with the same action.<br><em>Delete one of the duplicate rules (keep 'iptables-input-1').</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>bastion-ssh</code></td><td>Rule 'bastion-ssh' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'bastion-ssh' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>web-http</code></td><td>Rule 'web-http' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'web-http' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>web-https</code></td><td>Rule 'web-https' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'web-https' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>TEMP-rdp</code></td><td>Rule 'TEMP-rdp' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'TEMP-rdp' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>legacy-telnet</code></td><td>Rule 'legacy-telnet' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'legacy-telnet' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>iptables-input-1</code></td><td>Rule 'iptables-input-1' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'iptables-input-1' - it is redundant.</em></td></tr>
+<tr><td style='background:#c0392b;color:white;text-align:center;font-weight:bold'>HIGH</td><td>contradiction</td><td><code>iptables-input-1</code> &harr; <code>iptables-input-1</code></td><td>Rules match identical traffic with opposite actions.<br><em>Resolve which action should apply and remove the other rule.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>bastion-ssh</code></td><td>Rule 'bastion-ssh' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'bastion-ssh' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>web-http</code></td><td>Rule 'web-http' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'web-http' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>web-https</code></td><td>Rule 'web-https' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'web-https' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>TEMP-rdp</code></td><td>Rule 'TEMP-rdp' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'TEMP-rdp' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>legacy-telnet</code></td><td>Rule 'legacy-telnet' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'legacy-telnet' - it is redundant.</em></td></tr>
+<tr><td style='background:#f1c40f;color:white;text-align:center;font-weight:bold'>LOW</td><td>redundancy</td><td><code>iptables-input-1</code> &harr; <code>iptables-input-1</code></td><td>Rule 'iptables-input-1' is a subset of 'iptables-input-1' with the same action.<br><em>Remove 'iptables-input-1' - it is redundant.</em></td></tr>
+<tr><td style='background:#c0392b;color:white;text-align:center;font-weight:bold'>HIGH</td><td>contradiction</td><td><code>iptables-input-1</code> &harr; <code>iptables-input-1</code></td><td>Rules match identical traffic with opposite actions.<br><em>Resolve which action should apply and remove the other rule.</em></td></tr>
+<tr><td style='background:#e67e22;color:white;text-align:center;font-weight:bold'>MEDIUM</td><td>generalization</td><td><code>bastion-ssh</code> &harr; <code>iptables-input-1</code></td><td>Rule 'iptables-input-1' generalizes earlier 'bastion-ssh' with opposite action.<br><em>Verify this exception was intentional; document if so.</em></td></tr>
+<tr><td style='background:#e67e22;color:white;text-align:center;font-weight:bold'>MEDIUM</td><td>generalization</td><td><code>web-http</code> &harr; <code>iptables-input-1</code></td><td>Rule 'iptables-input-1' generalizes earlier 'web-http' with opposite action.<br><em>Verify this exception was intentional; document if so.</em></td></tr>
+<tr><td style='background:#e67e22;color:white;text-align:center;font-weight:bold'>MEDIUM</td><td>generalization</td><td><code>web-https</code> &harr; <code>iptables-input-1</code></td><td>Rule 'iptables-input-1' generalizes earlier 'web-https' with opposite action.<br><em>Verify this exception was intentional; document if so.</em></td></tr>
+<tr><td style='background:#e67e22;color:white;text-align:center;font-weight:bold'>MEDIUM</td><td>generalization</td><td><code>TEMP-rdp</code> &harr; <code>iptables-input-1</code></td><td>Rule 'iptables-input-1' generalizes earlier 'TEMP-rdp' with opposite action.<br><em>Verify this exception was intentional; document if so.</em></td></tr>
+<tr><td style='background:#e67e22;color:white;text-align:center;font-weight:bold'>MEDIUM</td><td>generalization</td><td><code>legacy-telnet</code> &harr; <code>iptables-input-1</code></td><td>Rule 'iptables-input-1' generalizes earlier 'legacy-telnet' with opposite action.<br><em>Verify this exception was intentional; document if so.</em></td></tr>
+<tr><td style='background:#e67e22;color:white;text-align:center;font-weight:bold'>MEDIUM</td><td>generalization</td><td><code>iptables-input-1</code> &harr; <code>iptables-input-1</code></td><td>Rule 'iptables-input-1' generalizes earlier 'iptables-input-1' with opposite action.<br><em>Verify this exception was intentional; document if so.</em></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section>
+    <h2>Compliance</h2>
+    <table>
+      <thead><tr><th>Control</th><th>Severity</th><th>Finding</th></tr></thead>
+      <tbody>
+        <tr><td><code>CIS-FW-1.2</code></td><td style='background:#e67e22;color:white;text-align:center;font-weight:bold'>MEDIUM</td><td><strong>Permit rules without logging</strong><br>8 permit rules have logging disabled.<br><em>8 affected rule(s)</em></td></tr>
+<tr><td><code>PCI-DSS-1.2.1</code></td><td style='background:#7d1313;color:white;text-align:center;font-weight:bold'>CRITICAL</td><td><strong>any/any permit rules present</strong><br>PCI-DSS requires inbound and outbound traffic to be restricted to that which is necessary for the cardholder data environment.<br><em>2 affected rule(s)</em></td></tr>
+      </tbody>
+    </table>
+  </section>
+
+</div>
+
+<footer>
+  Report generated by the Enterprise Firewall Management Framework (EFMF).
+</footer>
+</body>
+</html>
